@@ -42,11 +42,12 @@ class Controller:
 
     def handleCreaGrafo(self,e):
         self._model.buildGraphPesato()
-        self._view.lst_result.controls.clear()
+        self._view.lst_result.controls.clear() #puliamo la LW
         self._view.lst_result.controls.append(ft.Text("Grafo correttamente creato."))
         self._view.lst_result.controls.append(ft.Text(f"Il grafo è costituito da {self._model.get_numnodi()} nodi."))
         self._view.lst_result.controls.append(ft.Text(f"Il grafo è costituito da {self._model.get_numarchi()} archi."))
         self._view.update_page()
+
 
     def handleCercaRaggiungibili(self,e):
         if self._fermataPartenza is None:

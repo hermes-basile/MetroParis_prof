@@ -1,7 +1,9 @@
 from model.fermata import Fermata
 from model.model import Model
 
+#istanziamo il modello
 model=Model()
+
 print("Numero nodi:", model.get_numnodi())
 print("Numero archi:", model.get_numarchi())
 model.buildGraphPesato()
@@ -9,7 +11,7 @@ print("Numero nodi:", model.get_numnodi())
 print("Numero archi:", model.get_numarchi())
 
 
-source = Fermata(2, "Abbesses", 2.33855, 48.8843)
+source = Fermata(2, "Abbesses", 2.33855, 48.8843) #abbiamo preso i dati manualmente dal database
 
 nodiBFS = model.getBFSNodesFromEdges(source)
 print(len(nodiBFS))
