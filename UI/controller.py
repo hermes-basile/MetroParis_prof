@@ -7,12 +7,41 @@ class Controller:
         self._view = view
         # the model, which implements the logic of the program and holds the data
         self._model = model
+        self._fermataPartenza = None
 
     def handleCreaGrafo(self,e):
-        pass
+        #chiamo la funzione del model che crea il grafo completo
+        self._model.buildGraph()
+        #pulisco la LW
+        self._view.lst_result.controls.clear()
+        #scrivo le info
+        self._view.lst_result.controls.append(
+            ft.Text("Grafo correttamente creato", color = "green")
+        )
+        self._view.lst_result.controls.append(
+            ft.Text(f"Il grafo creato ha {self._model.num_nodi()} nodi e {self._model.num_archi()} archi.")
+        )
+        #aggiorno la visibilità della pagina
+        self._view.update_page()
+
 
     def handleCercaRaggiungibili(self,e):
-        pass
+        self._view.lst_result.controls.clear()
+
+        if self._fermataPartenza is None:
+            self._view.lst_result.controls.append(
+               ft.Text(f"Attenzione, non avete selezionato nulla dal menù a tendina delle partenze", color = "red")
+           )
+            self._view.update_page()
+            return
+        else:
+            archi_raggiungibili = self._model.getBFSNodesFromEdges(self._fermataPartenza)
+            self._view.lst_result.controls.append(
+                ft.Text(f"I nodi collegati sono (in ampiezza) i seguenti: ", color = "green"))
+            for arco in archi_raggiungibili:
+                self._view.lst_result.controls.append(ft.Text(arco))
+
+        self._view.update_page()
 
     def loadFermate(self, dd: ft.Dropdown()):
         fermate = self._model.fermate
