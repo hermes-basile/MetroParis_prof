@@ -33,5 +33,4 @@ for arco in edges:
     lista_archi.append(arco)
 print (lista_archi[1])
 
-print(f"adesso visualizzo gli archi con peso 2 {modello_pesato.ConPeso(1
-                                                                       )}")
+#print(f"adesso visualizzo gli archi con peso 2 {modello_pesato.ConPeso(1 )}")

@@ -1,6 +1,10 @@
 from database.DAO import DAO
 import networkx as nx
 from datetime import datetime
+from geopy.distance import geodesic
+
+from model.fermata import Fermata
+
 
 class Model:
     def __init__(self):
@@ -21,8 +25,24 @@ class Model:
         #aggiungo i nodi
         lista_nodi = self._fermate
         self._grafo.add_nodes_from(lista_nodi)
-        #aggiungo gli archi
-        self.addEdgesPesati2()
+        #aggiungo gli archi per il primo esercizio
+        #self.addEdgesPesati2()
+        #aggiungo gli archi per il secondo esercizio
+        self.archiPesatiConTempo()
+
+    def archiPesatiConTempo(self):
+        archi_velocita = DAO.getArchiVMax()
+        for arco in archi_velocita:
+            stazP = arco[0]
+            stazA = arco[1]
+            vel = arco[2]
+            u = self.idMapFermate[stazP]
+            v = self.idMapFermate[stazA]
+            tempo = self.tempoArco(u, v, vel)
+            self.grafo.add_edge(u,v,weight= tempo)
+
+    def calcolaPercorsoConTempoMinore(self,u ,v):
+       return nx.single_source_dijkstra(self._grafo, u, v)
 
     def addEdgesPesati1(self):
         lista_connessioni = DAO.allConnession()
@@ -132,3 +152,10 @@ class Model:
     @property
     def grafo(self):
         return self._grafo
+
+    @staticmethod
+    def tempoArco(u:Fermata , v:Fermata, vel:int):
+
+        distanza = geodesic((u.coordX, u.coordY),(v.coordX, v.coordY)).km
+        tempo = distanza/vel * 60 #minuti
+        return tempo
