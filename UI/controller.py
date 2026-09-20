@@ -47,7 +47,7 @@ class Controller:
 
         self._view.update_page()
 
-    def loadFermate(self, dd: ft.Dropdown()):
+    def loadFermate(self, dd: ft.Dropdown):
         fermate = self._model.fermate
 
         if dd.label == "Stazione di Partenza":
